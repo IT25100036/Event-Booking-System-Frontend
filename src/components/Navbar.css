@@ -1,0 +1,167 @@
+.navbar {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: fit-content;
+  z-index: 1000;
+  height: 64px;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  background: rgba(8, 13, 28, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+  margin: 0;
+}
+
+.navbar-container {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  width: auto;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+.navbar-logo {
+  text-decoration: none;
+  color: var(--primary-accent);
+}
+
+.logo-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  background: var(--primary-accent);
+  color: white;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(249, 115, 22, 0.4);
+  transform: rotate(-12deg);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.logo-wrapper:hover .logo-icon {
+  transform: rotate(0deg) scale(1.1);
+  box-shadow: 0 0 25px rgba(249, 115, 22, 0.6);
+}
+
+.logo-text {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  display: flex;
+  align-items: center;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  position: static;
+  transform: none;
+  height: 100%;
+}
+
+.navbar-links a {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.navbar-links a:hover, .navbar-links a.active {
+  color: var(--primary-accent);
+}
+
+.navbar-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: var(--primary-accent);
+  transition: width 0.3s ease;
+}
+
+.navbar-links a:hover::after, .navbar-links a.active::after {
+  width: 100%;
+}
+
+.navbar-auth {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  height: 100%;
+}
+
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.user-profile-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--text-primary);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.user-profile-link:hover {
+  color: var(--primary-accent);
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--primary-accent);
+  flex-shrink: 0;
+}
+
+.initials-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-accent);
+  color: white;
+  font-weight: bold;
+  font-size: 0.9rem;
+  width: 40px; /* Explicit size for robustness */
+  height: 40px;
+}
+
+.logout-btn {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 992px) {
+  .navbar-links {
+    display: none; /* In a real app we'd add a hamburger menu */
+  }
+}
+

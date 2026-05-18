@@ -1,0 +1,690 @@
+/* Support Desk Styling */
+:root {
+    --support-bg: #050a15;
+    --support-card-bg: rgba(255, 255, 255, 0.03);
+    --support-glass-border: rgba(255, 255, 255, 0.08);
+    --support-accent: #ff6b00;
+    --support-accent-glow: rgba(255, 107, 0, 0.3);
+    --support-text-muted: #a0aec0;
+}
+
+.support-desk-container {
+    min-height: 100vh;
+    padding-top: 80px; /* To avoid navbar overlap */
+    color: white;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+/* Hero Section */
+.support-hero {
+    position: relative;
+    padding: 120px 20px 80px;
+    text-align: center;
+    background: transparent; /* Removed dark background */
+    overflow: hidden;
+}
+
+.support-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Liquid Glass Effect Class */
+.liquid-glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 40px;
+    padding: 70px 50px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2),
+                inset 0 1px 2px rgba(255, 255, 255, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.liquid-glass::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 107, 0, 0.05) 0%, transparent 70%);
+    animation: liquid-rotate 15s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes liquid-rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.support-hero h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #fff 0%, #a0aec0 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -1px;
+}
+
+.support-hero p {
+    font-size: 1.2rem;
+    color: var(--support-text-muted);
+    line-height: 1.6;
+}
+
+/* Category Cards */
+.support-categories {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.category-card {
+    background: var(--support-card-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--support-glass-border);
+    padding: 30px 20px;
+    border-radius: 20px;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.category-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--support-accent);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 0 0 15px var(--support-accent-glow);
+}
+
+.category-icon {
+    color: var(--support-accent);
+    margin-bottom: 15px;
+    display: inline-block;
+}
+
+.category-card h3 {
+    margin-bottom: 10px;
+    font-size: 1.25rem;
+}
+
+.category-card p {
+    font-size: 0.9rem;
+    color: var(--support-text-muted);
+}
+
+/* Support Form Section */
+.support-main-content {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.ticket-form-section {
+    background: var(--support-card-bg);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--support-glass-border);
+    padding: 40px;
+    border-radius: 24px;
+}
+
+.ticket-form-section h2 {
+    margin: 0;
+    font-size: 2rem;
+    position: relative;
+}
+
+.form-header {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.back-btn {
+    width: fit-content;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.back-btn:hover {
+    background: var(--support-accent);
+    color: white;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--support-text-muted);
+}
+
+.form-group input, 
+.form-group select, 
+.form-group textarea {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--support-glass-border);
+    padding: 12px 16px;
+    border-radius: 12px;
+    color: white;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus, 
+.form-group select:focus, 
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--support-accent);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.file-upload-wrapper {
+    position: relative;
+    border: 2px dashed var(--support-glass-border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.file-upload-wrapper:hover {
+    border-color: var(--support-accent);
+}
+
+.file-upload-wrapper input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.submit-btn {
+    width: 100%;
+    background: var(--support-accent);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 107, 0, 0.4);
+    filter: brightness(1.1);
+}
+
+/* My Tickets Section */
+.tickets-list-section {
+    background: var(--support-card-bg);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--support-glass-border);
+    padding: 40px;
+    border-radius: 24px;
+    height: fit-content;
+}
+
+.condition-info h3 {
+    margin-top: 30px;
+    font-size: 1.1rem;
+    color: var(--support-accent);
+}
+
+.info-box {
+    background: rgba(255, 107, 0, 0.05);
+    border: 1px solid rgba(255, 107, 0, 0.2);
+    padding: 20px;
+    border-radius: 16px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.info-box p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.tickets-container {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.ticket-item {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--support-glass-border);
+    padding: 20px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.ticket-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.ticket-info h4 {
+    margin-bottom: 5px;
+}
+
+.ticket-meta {
+    font-size: 0.85rem;
+    color: var(--support-text-muted);
+    display: flex;
+    gap: 15px;
+}
+
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.status-pending { background: rgba(255, 193, 7, 0.15); color: #ffc107; }
+.status-in-progress { background: rgba(255, 107, 0, 0.15); color: #ff6b00; }
+.status-resolved { background: rgba(40, 167, 69, 0.15); color: #28a745; }
+.status-closed { background: rgba(108, 117, 125, 0.15); color: #6c757d; }
+
+.view-btn {
+    background: transparent;
+    border: 1px solid var(--support-glass-border);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.view-btn:hover {
+    border-color: var(--support-accent);
+    color: var(--support-accent);
+}
+
+/* FAQ Section */
+.faq-section {
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 0 20px;
+}
+
+.faq-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+}
+
+.faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    background: var(--support-card-bg);
+    border: 1px solid var(--support-glass-border);
+    margin-bottom: 15px;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.faq-question {
+    padding: 20px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.faq-question:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.faq-question h4 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, padding 0.3s ease;
+    padding: 0 25px;
+    color: var(--support-text-muted);
+    line-height: 1.6;
+}
+
+.faq-item.active .faq-answer {
+    max-height: 200px;
+    padding-bottom: 20px;
+}
+
+.faq-item.active .faq-question {
+    color: var(--support-accent);
+}
+
+/* Contact Support Section */
+.contact-support-section {
+    padding: 80px 20px;
+    text-align: center;
+    background: rgba(255, 107, 0, 0.03);
+}
+
+.contact-grid {
+    max-width: 1000px;
+    margin: 40px auto 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.contact-card {
+    background: var(--support-card-bg);
+    border: 1px solid var(--support-glass-border);
+    padding: 40px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.contact-card:hover {
+    transform: scale(1.02);
+    border-color: var(--support-accent);
+}
+
+.contact-card h3 {
+    margin: 15px 0 10px;
+}
+
+.contact-card p {
+    color: var(--support-text-muted);
+    margin-bottom: 20px;
+}
+
+.live-chat-btn {
+    background: white;
+    color: var(--support-bg);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.live-chat-btn:hover {
+    background: var(--support-accent);
+    color: white;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+    .support-main-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .support-hero h1 {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .support-hero {
+        padding: 60px 20px;
+    }
+    
+    .ticket-form-section, .tickets-list-section {
+        padding: 25px;
+    }
+}
+
+/* Modal & Toast Styling */
+.support-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.support-modal-card {
+    background: rgba(16, 24, 43, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 24px;
+    padding: 35px;
+    max-width: 650px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 107, 0, 0.15);
+}
+
+.support-modal-card::-webkit-scrollbar {
+    width: 8px;
+}
+.support-modal-card::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 15px;
+}
+
+.modal-header h2 {
+    font-size: 1.5rem;
+    margin: 0;
+    color: white;
+}
+
+.close-modal-btn {
+    background: transparent;
+    border: none;
+    color: var(--support-text-muted);
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+.close-modal-btn:hover {
+    color: var(--support-accent);
+}
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    color: white;
+}
+
+.modal-detail-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 15px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.modal-detail-row label {
+    font-size: 0.85rem;
+    color: var(--support-text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.modal-detail-row p {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.5;
+}
+
+.modal-screenshot-preview {
+    max-width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 10px;
+}
+
+.modal-footer {
+    margin-top: 25px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+.cancel-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.cancel-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.delete-confirm-btn {
+    background: #dc3545;
+    border: none;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.delete-confirm-btn:hover {
+    background: #c82333;
+    box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+}
+
+.ticket-actions-group {
+    display: flex;
+    gap: 8px;
+}
+
+.edit-btn {
+    background: transparent;
+    border: 1px solid var(--support-glass-border);
+    color: #3b82f6;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+.edit-btn:hover {
+    border-color: #3b82f6;
+    background: rgba(59, 130, 246, 0.1);
+}
+
+.delete-btn {
+    background: transparent;
+    border: 1px solid var(--support-glass-border);
+    color: #ef4444;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+.delete-btn:hover {
+    border-color: #ef4444;
+    background: rgba(239, 68, 68, 0.1);
+}
+
+/* Toast */
+.support-toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: rgba(16, 24, 43, 0.95);
+    border: 1px solid #22c55e;
+    color: white;
+    padding: 16px 28px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(34, 197, 94, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 2000;
+    font-weight: 600;
+    animation: toast-slide-in 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes toast-slide-in {
+    from { transform: translateY(100px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
