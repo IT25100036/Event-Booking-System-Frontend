@@ -1,0 +1,101 @@
+.cash-payment-page {
+  padding-top: 4rem;
+  padding-bottom: 6rem;
+}
+
+.cash-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.cash-card {
+  padding: 4rem 3rem;
+  text-align: center;
+}
+
+.cash-header {
+  margin-bottom: 3rem;
+}
+
+.icon-circle {
+  width: 80px;
+  height: 80px;
+  background: rgba(249, 115, 22, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-accent);
+  margin: 0 auto 1.5rem;
+  border: 1px solid rgba(249, 115, 22, 0.2);
+}
+
+.cash-header h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.booking-info-box {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.info-row .label {
+  color: var(--text-secondary);
+}
+
+.info-row .value {
+  font-weight: 600;
+}
+
+.amount-row {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.amount-row .value {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.instructions-panel {
+  display: flex;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: rgba(249, 115, 22, 0.05);
+  border: 1px solid rgba(249, 115, 22, 0.1);
+  border-radius: 12px;
+  text-align: left;
+  margin-bottom: 3rem;
+}
+
+.instruction-text h4 {
+  color: var(--primary-accent);
+  margin-bottom: 0.25rem;
+  font-size: 1rem;
+}
+
+.instruction-text p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.confirm-button {
+  width: 100%;
+  padding: 1.25rem;
+  font-size: 1.1rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(249, 115, 22, 0.3);
+}
